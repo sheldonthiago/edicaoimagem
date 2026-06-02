@@ -1,0 +1,33 @@
+name: Processar Imagens 1200x1200
+
+on:
+  push:
+    paths:
+      - 'imagens/**'
+
+jobs:
+  processar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar Pillow
+        run: pip install Pillow
+
+      - name: Processar imagens
+        run: python processar_imagens.py imagens/
+
+      - name: Commit das imagens processadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add imagens/processadas_1200x1200/
+          git diff --cached --quiet || git commit -m "🖼️ Imagens processadas 1200x1200"
+          git push
